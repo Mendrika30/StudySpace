@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudySpace – Find Your Perfect Study Spot</title>
+  <meta name="description" content="StudySpace is a campus study-space finder and reservation prototype. Pick a location, choose a seat and reserve it in a few taps.">
+  <meta name="theme-color" content="#1b1538">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237c4dff'/%3E%3Cpath d='M7 9h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H7zM25 9h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Apply saved theme before first paint to avoid a flash */
+    try {
+      var t = localStorage.getItem('ss_theme') ||
+        (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== TOP BAR ===================== -->
+  <header class="topbar">
+    <div class="container topbar-in">
+      <a href="#/home" class="brand" aria-label="StudySpace home">
+        <span class="brand-mark"><i data-icon="book-open"></i></span>
+        <span class="brand-name">StudySpace</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="#/home" data-nav="home">Home</a>
+        <a href="#/book" data-nav="book">Book a Spot</a>
+        <a href="#/bookings" data-nav="bookings">My Bookings <span class="nav-dot" hidden></span></a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="ico-moon"><i data-icon="moon"></i></span>
+        <span class="ico-sun"><i data-icon="sun"></i></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== HOME ===================== -->
+    <section id="view-home" class="view" aria-labelledby="hero-title">
+      <div class="hero">
+        <img class="hero-img" id="hero-img" alt="A bright university library with long wooden tables and tall windows" onerror="this.style.display='none'">
+        <div class="hero-overlay"></div>
+        <div class="container hero-in">
+          <span class="pill"><i data-icon="sparkles"></i> Campus study-space finder</span>
+          <h1 id="hero-title">Find Your Perfect Study Spot.</h1>
+          <p class="hero-sub">Discover a comfortable space that suits your study needs. Pick a location, choose your seat and reserve it before you arrive.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#/book" id="hero-book">Book a Spot <i data-icon="arrow-right"></i></a>
+            <button class="btn btn-ghost-light btn-lg" type="button" data-scroll="#home-locations">Browse locations</button>
+          </div>
+          <ul class="hero-facts">
+            <li><i data-icon="map-pin"></i> 6 study locations</li>
+            <li><i data-icon="users"></i> Single &amp; group study</li>
+            <li><i data-icon="clock"></i> 20-minute check-in window</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container">
+        <div id="home-active"></div>
+
+        <section class="section" id="home-locations" aria-labelledby="loc-title">
+          <div class="section-head">
+            <div>
+              <h2 id="loc-title">Available study locations</h2>
+              <p>Choose where you want to study. Seat numbers shown are sample data for the next free hour.</p>
+            </div>
+          </div>
+          <div class="loc-grid" id="loc-grid-home"></div>
+        </section>
+
+        <section class="section" aria-labelledby="benefit-title">
+          <div class="section-head">
+            <div>
+              <h2 id="benefit-title">How StudySpace Helps You</h2>
+              <p>Less walking around campus, more time actually studying.</p>
+            </div>
+          </div>
+          <div class="benefit-grid">
+            <article class="benefit">
+              <span class="benefit-ic"><i data-icon="clock"></i></span>
+              <h3>Save time</h3>
+              <p>Find available seats without walking around.</p>
+            </article>
+            <article class="benefit">
+              <span class="benefit-ic"><i data-icon="sliders"></i></span>
+              <h3>Choose your preference</h3>
+              <p>Find spaces with plugs, windows or quiet areas.</p>
+            </article>
+            <article class="benefit">
+              <span class="benefit-ic"><i data-icon="calendar-check"></i></span>
+              <h3>Reserve with ease</h3>
+              <p>Temporarily reserve a spot before you arrive.</p>
+            </article>
+            <article class="benefit">
+              <span class="benefit-ic"><i data-icon="x-circle"></i></span>
+              <h3>Cancel anytime</h3>
+              <p>Plans changed? Release your seat in one tap so others can use it.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="how-title">
+          <div class="section-head">
+            <div>
+              <h2 id="how-title">Reserve in four steps</h2>
+            </div>
+          </div>
+          <ol class="how">
+            <li><span class="how-n">1</span><div><h3>Choose single or group</h3><p>Study alone or with your team.</p></div></li>
+            <li><span class="how-n">2</span><div><h3>Pick a location and seat</h3><p>Filter by plugs, windows, quiet or air-conditioning.</p></div></li>
+            <li><span class="how-n">3</span><div><h3>Add your details</h3><p>Your name and Student ID.</p></div></li>
+            <li><span class="how-n">4</span><div><h3>Check in</h3><p>Check in within 20 minutes after your selected start time.</p></div></li>
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===================== BOOK ===================== -->
+    <section id="view-book" class="view" aria-labelledby="book-title">
+      <div class="container">
+        <div class="page-head">
+          <button class="back-btn" id="book-back" type="button" aria-label="Go back"><i data-icon="arrow-left"></i></button>
+          <div>
+            <h1 id="book-title">Book Your Study Spot</h1>
+            <p id="book-sub">Find and reserve the perfect spot for your study session.</p>
+          </div>
+        </div>
+
+        <ol class="stepper" id="stepper" aria-label="Booking progress"></ol>
+        <div id="book-banner"></div>
+
+        <!-- Step 1: study type -->
+        <div class="step" id="step-type">
+          <div class="type-grid" id="type-grid"></div>
+        </div>
+
+        <!-- Step 2: location -->
+        <div class="step" id="step-location">
+          <p class="step-note" id="loc-note"></p>
+          <div class="loc-grid" id="loc-grid-book"></div>
+        </div>
+
+        <!-- Step 3: seats -->
+        <div class="step" id="step-seats">
+          <div class="loc-banner card" id="loc-banner"></div>
+
+          <div class="card picker" aria-label="Date, time and duration">
+            <div class="field">
+              <label for="sel-date">Date</label>
+              <div class="select-wrap"><i data-icon="calendar"></i><select id="sel-date"></select></div>
+            </div>
+            <div class="field">
+              <label for="sel-time">Start time</label>
+              <div class="select-wrap"><i data-icon="clock"></i><select id="sel-time"></select></div>
+            </div>
+            <div class="field">
+              <span class="label" id="dur-label">Duration</span>
+              <div class="chips" id="dur-chips" role="radiogroup" aria-labelledby="dur-label"></div>
+            </div>
+          </div>
+
+          <div class="card filters" aria-label="Seat filters">
+            <div class="filters-head">
+              <h2><i data-icon="sliders"></i> Filters <span class="count-badge" id="filter-count" hidden></span></h2>
+              <button class="link-btn" id="filters-clear" type="button" hidden>Clear all</button>
+            </div>
+            <div class="chips wrap" id="filter-chips"></div>
+          </div>
+
+          <div class="seat-layout">
+            <div class="card map-card">
+              <div class="map-head">
+                <h2><i data-icon="map-pin"></i> <span id="map-title">Available Seats</span></h2>
+                <p class="map-count" id="map-count" aria-live="polite"></p>
+              </div>
+              <ul class="legend">
+                <li><span class="lg lg-available"></span>Available</li>
+                <li><span class="lg lg-occupied"></span>Occupied</li>
+                <li><span class="lg lg-unavailable"></span>Unavailable</li>
+                <li><span class="lg lg-selected"></span>Selected</li>
+                <li><span class="lg lg-mine"></span>Your booking</li>
+              </ul>
+              <div class="map-scroll" id="seat-map"></div>
+              <p class="map-empty" id="map-empty" hidden>No available seat matches all your filters. Try removing one.</p>
+            </div>
+            <aside class="card side-panel" id="seat-panel" aria-live="polite"></aside>
+          </div>
+        </div>
+
+        <!-- Step 4: details -->
+        <div class="step" id="step-details">
+          <div class="details-layout">
+            <form class="card form-card" id="booking-form" novalidate>
+              <h2>Your details</h2>
+              <p class="muted">We use these to reserve the seat in your name. Details stay in this browser only.</p>
+
+              <div class="field-block">
+                <label for="in-name">Full name</label>
+                <div class="input-wrap"><i data-icon="user"></i>
+                  <input id="in-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Aisyah Rahman" aria-describedby="err-name">
+                </div>
+                <p class="field-err" id="err-name" role="alert"></p>
+              </div>
+
+              <div class="field-block">
+                <label for="in-sid">Student ID</label>
+                <div class="input-wrap"><i data-icon="id-card"></i>
+                  <input id="in-sid" name="sid" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="8–12 digits, e.g. 2024123456" aria-describedby="err-sid hint-sid">
+                </div>
+                <p class="field-hint" id="hint-sid">Prototype only: the format is checked, but the ID is not verified against any university system.</p>
+                <p class="field-err" id="err-sid" role="alert"></p>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-ghost" type="button" id="details-back"><i data-icon="arrow-left"></i> Back to seats</button>
+                <button class="btn btn-primary" type="submit">Confirm Reservation <i data-icon="arrow-right"></i></button>
+              </div>
+            </form>
+            <aside class="card side-panel" id="summary-panel"></aside>
+          </div>
+        </div>
+
+        <!-- Step 5: confirmation -->
+        <div class="step" id="step-confirm">
+          <div id="confirm-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MY BOOKINGS ===================== -->
+    <section id="view-bookings" class="view" aria-labelledby="mb-title">
+      <div class="container">
+        <div class="page-head">
+          <a class="back-btn" href="#/home" aria-label="Back to home"><i data-icon="arrow-left"></i></a>
+          <div>
+            <h1 id="mb-title">My Bookings</h1>
+            <p>Your current reservation and recent history on this device.</p>
+          </div>
+        </div>
+        <section aria-labelledby="mb-current">
+          <h2 class="sub-h" id="mb-current">Current reservation</h2>
+          <div id="bookings-current"></div>
+        </section>
+        <section aria-labelledby="mb-history">
+          <div class="sub-row">
+            <h2 class="sub-h" id="mb-history">History</h2>
+            <button class="link-btn" id="history-clear" type="button" hidden>Clear history</button>
+          </div>
+          <div id="bookings-history"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a href="#/home" class="brand" aria-label="StudySpace home">
+            <span class="brand-mark"><i data-icon="book-open"></i></span>
+            <span class="brand-name">StudySpace</span>
+          </a>
+          <p>Find a space that fits the way you study.</p>
+        </div>
+        <div class="footer-links">
+          <h2>Explore</h2>
+          <a href="#/home">Home</a>
+          <a href="#/book">Book a Spot</a>
+          <a href="#/bookings">My Bookings</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 StudySpace</span>
+        <span>Made for better study sessions.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile bottom navigation -->
+  <nav class="tabbar" aria-label="Mobile navigation">
+    <a href="#/home" data-nav="home"><i data-icon="home"></i><span>Home</span></a>
+    <a href="#/book" data-nav="book"><i data-icon="search"></i><span>Book</span></a>
+    <a href="#/bookings" data-nav="bookings"><i data-icon="ticket"></i><span>My Bookings</span><span class="nav-dot" hidden></span></a>
+  </nav>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" id="modal-cancel">Keep it</button>
+        <button class="btn btn-primary" type="button" id="modal-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
