@@ -4,7 +4,7 @@
 StudySpace is a front-end prototype that helps students find and reserve study spaces on campus. It was created for the **Human-Computer Interaction (HCI)** course at BINUS University by **Group 2**, for our client William Ekapanna Rusmana. Students can choose between individual and group study, pick a location, filter seats by their preferences, and manage their bookings. It is built using HTML, CSS, JavaScript and jQuery.
 
 * URL Link to website: [Click Here](https://mendrika30.github.io/StudySpace/)
-* URL Link to website design (Figma): [Click Here](ADD-YOUR-FIGMA-LINK-HERE)
+
 
 ## 🎯 Purpose
 The goal of this project is to:
@@ -18,7 +18,6 @@ This website is designed for:
 
 * [✅] Students who study on campus, alone or in groups
 * [✅] The client, who reviewed the prototype and the final version
-* [✅] Lecturers and academic supervisors evaluating the project
 
 Note: seat availability is **sample data** created for this assignment, not real campus data.
 
