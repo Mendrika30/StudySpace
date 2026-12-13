@@ -18,7 +18,7 @@
     openMin: 7 * 60,        // 07:00
     closeMin: 21 * 60,      // 21:00
     holdMinutes: 20,        // temporary reservation countdown
-    heroImage: UNSPLASH('1521587760476-6c12a4b040da'),
+    heroImage: 'images/hero.jpg',
 
     locations: [
       {
@@ -27,7 +27,7 @@
         short: 'A bright reading hall with long tables, tall windows and a few group tables.',
         zone: 'Zone A',
         types: ['single', 'group'],
-        img: UNSPLASH('1481627834876-b7833e8f5570'),
+        img: 'images/library.jpg',
         grad: 'linear-gradient(135deg,#5b3df5,#3b82f6)',
         tags: ['Windows', 'Power outlets', 'Air-conditioned'],
         topBar: { label: 'Window', icon: 'window' },
@@ -57,7 +57,7 @@
         short: 'Relaxed sofas and shared tables for casual studying and teamwork.',
         zone: 'Zone B',
         types: ['single', 'group'],
-        img: UNSPLASH('1522071820081-009f0129c71c'),
+        img: 'images/lounge.jpg',
         grad: 'linear-gradient(135deg,#7c3aed,#ec4899)',
         tags: ['Comfortable', 'Group friendly', 'Air-conditioned'],
         topBar: { label: 'Coffee counter', icon: 'coffee' },
@@ -85,7 +85,7 @@
         short: 'Workstations with fast internet, sockets at every desk and cool air.',
         zone: 'Zone C',
         types: ['single'],
-        img: UNSPLASH('1498050108023-c5249f4df085'),
+        img: 'images/lab.jpg',
         grad: 'linear-gradient(135deg,#2563eb,#06b6d4)',
         tags: ['Power outlets', 'Fast Wi-Fi', 'Air-conditioned'],
         topBar: { label: 'Instructor screen', icon: 'monitor' },
@@ -113,7 +113,7 @@
         short: 'Garden tables under the trees. Fresh air and natural light.',
         zone: 'Zone D',
         types: ['single', 'group'],
-        img: UNSPLASH('1562774053-701939374585'),
+        img: 'images/outdoor.jpg',
         grad: 'linear-gradient(135deg,#16a34a,#3b82f6)',
         tags: ['Fresh air', 'Group tables', 'Open-air'],
         topBar: { label: 'Garden view', icon: 'tree' },
@@ -142,7 +142,7 @@
         short: 'A glass-walled room with six tables, a whiteboard and a wall screen.',
         zone: 'Zone E',
         types: ['group'],
-        img: UNSPLASH('1522202176988-66273c2fd55f'),
+        img: 'images/room1.jpg',
         grad: 'linear-gradient(135deg,#6d28d9,#2563eb)',
         tags: ['Whiteboard', 'Tables for 4–6', 'Air-conditioned'],
         topBar: { label: 'Whiteboard wall', icon: 'monitor' },
@@ -165,7 +165,7 @@
         short: 'A larger discussion room with big tables for project teams of 6–10.',
         zone: 'Zone F',
         types: ['group'],
-        img: UNSPLASH('1517048676732-d65bc937f952'),
+        img: 'images/room2.jpg',
         grad: 'linear-gradient(135deg,#4338ca,#8b5cf6)',
         tags: ['Wall screen', 'Tables for 6–10', 'Air-conditioned'],
         topBar: { label: 'Wall screen', icon: 'monitor' },
