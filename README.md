@@ -1,37 +1,112 @@
-# StudySpace – campus study-space finder (HCI prototype)
+# 📚 StudySpace: A User-Centered Campus Study Space Finder
 
-A front-end prototype built with HTML, CSS, JavaScript and jQuery.
-Seat availability is **simulated sample data**, and reservations are saved in the
-browser's `localStorage`. It does not use real university data and does not
-verify student IDs (the Student ID field only checks the format: 8–12 digits).
+## 📖 Project Overview
+StudySpace is a front-end prototype that helps students find and reserve study spaces on campus. It was created for the **Human-Computer Interaction (HCI)** course at BINUS University by **Group 2**, for our client William Ekapanna Rusmana. Students can choose between individual and group study, pick a location, filter seats by their preferences, and manage their bookings. It is built using HTML, CSS, JavaScript and jQuery.
 
-## Files
+* URL Link to website: [Click Here](https://mendrika30.github.io/StudySpace/)
+* URL Link to website design (Figma): [Click Here](ADD-YOUR-FIGMA-LINK-HERE)
+
+## 🎯 Purpose
+The goal of this project is to:
+
+* Help students save time by checking available study spaces before walking across campus
+* Apply HCI principles: user research, UX design, usability testing and iterative improvement
+* Turn a Figma design into a working front-end prototype for a real client
+
+## 👥 Target Audience
+This website is designed for:
+
+* [✅] Students who study on campus, alone or in groups
+* [✅] The client, who reviewed the prototype and the final version
+* [✅] Lecturers and academic supervisors evaluating the project
+
+Note: seat availability is **sample data** created for this assignment, not real campus data.
+
+## 🧱 Technologies Used
+
+* HTML5 (semantic structure: header, nav, main, sections, forms)
+* CSS3 (Flexbox, Grid, custom properties, light/dark themes and responsive media queries)
+* JavaScript and jQuery 3.7.1 (filters, seat availability, form validation, booking, check-in countdown)
+* Google Fonts (Plus Jakarta Sans)
+* Figma (wireframes and prototypes)
+
+## 📐 Layout & Features
+The website includes the following sections:
+
+* **Home:** hero section, available study locations, benefits and a "Reserve in four steps" guide
+* **Book a Spot:** a five-step booking flow (study type, location, seat, details, confirmation)
+* **My Bookings:** view the current reservation, check in or cancel it, and see booking history
+* **Light and Dark Mode:** a toggle in the navigation bar
+
+Main features:
+
+* Choose **single** or **group** study
+* Browse **6 campus locations** (University Library, Student Lounge, Computer Lab, Outdoor Study Area, Study Room 1 and Study Room 2) with seating capacities
+* Pick a date, start time (07:00–21:00) and duration
+* Filter seats by power outlets, window, quiet area, air conditioning and comfortable seating
+* Interactive seat map showing available and occupied seats
+* Form validation: full name and a Student ID of 8–12 digits, with clear error messages
+* **20-minute arrival confirmation:** the seat is released if the user does not check in
+* One active reservation at a time
+
+## 📱 Responsiveness
+The site is optimized for:
+
+* Laptop / Desktop
+* Tablet
+* Mobile
+
+Responsive design is achieved with CSS media queries, Flexbox and Grid layouts that stack and wrap on smaller screens. Accessibility features include a skip link, labelled form fields, visible focus outlines, ARIA attributes and reduced-motion support.
+
+## 🧪 How to Run Locally
+
+1. Open your code editor (e.g., Visual Studio Code).
+2. Clone the repository:
+
 ```
-index.html      page structure (home, booking flow, My Bookings)
-css/style.css   light/dark themes, responsive layout
-js/data.js      6 locations, photos, seat-map layouts and seat features (each location lists the study types it supports)
-js/app.js       jQuery logic: filters, availability, validation, booking, countdown
+git clone https://github.com/Mendrika30/StudySpace.git
 ```
 
-## Run locally
-Open `index.html` in a browser (or use VS Code "Live Server").
+3. Open `index.html` in your browser, or run it with the Live Server extension.
 
-## Publish on GitHub Pages
-1. Create a repository and upload everything in this folder (keep `index.html` in the root).
-2. Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)` → Save.
-3. Your site appears at `https://<username>.github.io/<repo>/`.
+## 📂 Folder Structure
 
-## How the prototype behaves
-- **Availability:** occupied seats are generated deterministically from location + seat + date + hour, so the same slot always looks the same. Your own reservations also block those seats.
-- **Booking flow:** 1) choose Single or Group study, 2) choose a location (only locations that support that type are shown), 3) pick a seat/table, 4) enter details, 5) confirmation.
-- **Locations:** University Library (single + group), Student Lounge (single + group), Computer Lab (single only), Outdoor Study Area (single + group), Study Room 1 and Study Room 2 (group only).
-- **Filters:** power outlets, near a window, quiet, air-conditioned, comfortable seating. Filters combine (AND); non-matching free seats are dimmed. Single/Group is chosen in step 1 and can be changed with the "Change" button.
-- **Booking:** choose date, start time (07:00–21:00) and duration, enter name and Student ID, confirm.
-- **Check-in window:** the booking is reserved for the selected date, start time and duration. The 20-minute check-in window begins at the scheduled start time. If the user does not check in within that window, the reservation expires and the seat is released. Cancelling also releases the seat.
-- **One active reservation at a time** keeps the demo simple.
-- **Reset:** footer → "Reset demo data".
+```
+StudySpace/
+│
+├── index.html      page structure (home, booking flow, My Bookings)
+├── style.css       light/dark themes and responsive layout
+├── data.js         locations, seat maps and seat features
+├── app.js          jQuery logic: filters, availability, validation, booking, check-in
+├── images/         photos of the study locations
+└── README.md
+```
 
-## Photos
-Photos are loaded from Unsplash URLs listed in `js/data.js`. If an image fails to load, a
-purple/blue gradient is shown instead. For a more reliable final submission, download your
-own photos into an `images/` folder and replace the `img` / `heroImage` values.
+## ⚙️ How the Prototype Works
+
+* **Availability:** occupied seats are generated from the location, seat, date and hour, so the same slot always looks the same. Your own reservations also block those seats.
+* **Booking flow:** choose Single or Group study → choose a location → pick a seat or table → enter details → confirmation.
+* **Check-in window:** the 20-minute window starts at the scheduled start time. If the user does not check in, the reservation expires and the seat is released. Cancelling also releases the seat.
+* **Storage:** reservations are saved in the browser (`localStorage`). There is no server or database.
+* **Reset:** footer → "Reset demo data".
+
+## ⚠️ Limitations
+StudySpace is a front-end prototype. It uses simulated seat data and does not verify Student IDs (it only checks the format).
+
+## 🧑‍🤝‍🧑 Usability Testing
+The final prototype was tested remotely with 3 students. All completed the booking tasks, and the overall experience was rated **4.67 out of 5**.
+
+## 👥 Team (Group 2)
+
+* Ny Mendrika Ratovoarinoro
+* Safiye Cetin
+* Angeline Suzanna
+* Michelle Angela Manoppo
+
+Client: William Ekapanna Rusmana
+Supervisor: Ida Bagus Kerthyayana Manuaba
+
+## 📄 Notes
+
+* Photos are from [Unsplash](https://unsplash.com/) and are stored in the `images/` folder.
+
